@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0b18" />
+    <meta
+      name="description"
+      content="Jaya Wankhede — IT student, aspiring developer and technology enthusiast."
+    />
+    <title>Jaya Wankhede — Creative Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:title" content="Jaya Wankhede | IT Student &amp; Creative Developer Portfolio" />
+    <meta property="og:description" content="Explore my projects, technical skills, education, certifications and journey in Information Technology." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+
+    <script>
+      try {
+        const t = localStorage.getItem("jaya-theme");
+        if (t === "light" || t === "dark")
+          document.documentElement.dataset.theme = t;
+        if (localStorage.getItem("jaya-motion") === "off")
+          document.documentElement.dataset.motion = "off";
+      } catch (e) {}
+    </script>
+    <script>
+      try {
+        const r = location.hash.replace(/^#\/?/, "") || "home";
+        if (
+          r === "home" &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          document.documentElement.dataset.motion !== "off"
+        ) {
+          document.documentElement.classList.add("intro-pending");
+          setTimeout(
+            () => document.documentElement.classList.remove("intro-pending"),
+            5500,
+          );
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
